@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treelingo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Treelingo logo">
+  <h2>Treelingo</h2>
+</header>
+
+<div class="container">
+
+  <!-- START SCREEN -->
+  <div id="start" class="card">
+    <h3>Nickname</h3>
+    <input id="nickname" placeholder="Ingresa tu nickname" maxlength="20">
+
+    <h3>Categoría</h3>
+    <div id="cat-grid" class="cat-grid"></div>
+
+    <h3>Modo de juego</h3>
+    <div class="mode-buttons">
+      <button id="btn-classic" class="btn-mode selected" onclick="selectMode('classic')">
+        🎮 Clásico
+        <span>3 vidas · timer por pregunta</span>
+      </button>
+      <button id="btn-contrarreloj" class="btn-mode" onclick="selectMode('contrarreloj')">
+        ⏱ Contrarreloj
+        <span>sin vidas · tiempo total</span>
+      </button>
+    </div>
+
+    <h3>Dificultad</h3>
+    <div class="level-buttons">
+      <button class="btn-beginner" onclick="startGame('beginner')">🌱 Beginner<span>vocabulario básico</span></button>
+      <button class="btn-expert"   onclick="startGame('expert')">🔥 Expert<span>vocabulario avanzado</span></button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game" class="card hidden">
+    <div class="game-header">
+      <span id="difficulty-badge" class="badge"></span>
+      <span id="category-badge" class="badge cat-active hidden"></span>
+      <span id="streak-badge" class="streak-badge hidden"></span>
+      <span id="question-counter" class="counter"></span>
+      <span id="per-timer-box" class="timer-box">⏱ <span id="timer">12</span>s</span>
+    </div>
+
+    <!-- Classic mode: lives -->
+    <div id="lives-row">
+      <span id="lives"></span>
+    </div>
+
+    <!-- Contrarreloj mode: global timer bar -->
+    <div id="total-timer-row" class="total-timer-row hidden">
+      <div class="total-bar"><div id="total-bar-fill" class="total-bar-fill"></div></div>
+      <span id="total-timer-text">90s</span>
+      <span id="penalty-flash" class="penalty-flash hidden"></span>
+    </div>
+
+    <div class="progress"><div class="progress-bar" id="progress"></div></div>
+
+    <div id="image" class="image-box"></div>
+    <h3 id="question"></h3>
+
+    <!-- Multiple choice -->
+    <div id="options"></div>
+
+    <!-- Write question -->
+    <div id="write-section" class="write-section hidden">
+      <input id="write-input" placeholder="Escribe tu respuesta..." autocomplete="off" spellcheck="false"
+             onkeydown="if(event.key==='Enter') checkWriteAnswer()">
+      <button class="btn-confirm" onclick="checkWriteAnswer()">Confirmar ➜</button>
+    </div>
+
+    <p id="feedback"></p>
+    <button id="hint-btn" class="btn-hint hidden" onclick="useHint()">💡 Pista</button>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="end" class="card hidden">
+    <h2>🎉 ¡Completado!</h2>
+    <p id="timeTaken"></p>
+    <p>Dificultad: <strong id="end-difficulty"></strong> · Modo: <strong id="end-mode"></strong></p>
+    <p id="end-streak" class="streak-summary"></p>
+    <button onclick="playAgain()">Jugar de nuevo</button>
+    <h3>🏆 Ranking</h3>
+    <ul id="scores"></ul>
+  </div>
+
+  <!-- GAME OVER SCREEN -->
+  <div id="gameover" class="card hidden">
+    <div class="gameover-icon">💔</div>
+    <h2>Game Over</h2>
+    <p id="go-reason"></p>
+    <p id="go-streak" class="streak-summary"></p>
+    <button onclick="retryGame()">Reintentar</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
